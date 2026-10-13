@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALGORITHMIC RAG ENGINE - Interview Handbook</title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #111111;
+            --muted-text: #444444;
+            --border-color: #dddddd;
+            --hover-bg: #f9f9f9;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        h1, h2, h3, h4 {
+            color: var(--text-color);
+            font-weight: 700;
+        }
+        h1 {
+            font-size: 2.5rem;
+            border-bottom: 2px solid var(--text-color);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            font-size: 1.8rem;
+            margin-top: 50px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+        h3 {
+            font-size: 1.3rem;
+            margin-top: 30px;
+        }
+        details {
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+        summary {
+            font-weight: 700;
+            cursor: pointer;
+            padding: 15px;
+            background-color: var(--hover-bg);
+            font-size: 1.1rem;
+            outline: none;
+            list-style: none; /* Hide default arrow in some browsers to use custom or keep simple */
+        }
+        summary::-webkit-details-marker {
+            display: none;
+        }
+        summary::before {
+            content: "▶ ";
+            font-size: 0.9em;
+            color: var(--muted-text);
+            display: inline-block;
+            width: 1.5em;
+        }
+        details[open] > summary::before {
+            content: "▼ ";
+        }
+        details[open] > summary {
+            border-bottom: 1px solid var(--border-color);
+        }
+        .answer-content {
+            padding: 20px;
+        }
+        .answer-content h3 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            color: var(--muted-text);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .answer-content h3:first-child {
+            margin-top: 0;
+        }
+        details details {
+            margin-top: 20px;
+            margin-bottom: 0;
+            border-left: 3px solid #666;
+            border-radius: 0;
+            border-top: none;
+            border-right: none;
+            border-bottom: none;
+        }
+        details details summary {
+            background-color: transparent;
+            padding: 10px 15px;
+            font-size: 1.05rem;
+        }
+        pre {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            border: 1px solid #e0e0e0;
+        }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            background-color: #f5f5f5;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+        pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        .tag-verified {
+            display: inline-block;
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+        .tag-verify {
+            display: inline-block;
+            background-color: #fff3e0;
+            color: #e65100;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+        .tag-inferred {
+            display: inline-block;
+            background-color: #e3f2fd;
+            color: #1565c0;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+        .tag-flag {
+            display: inline-block;
+            background-color: #ffebee;
+            color: #c62828;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+        ul, ol {
+            padding-left: 25px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>PROJECT INTERVIEW HANDBOOK<br><span style="font-size: 0.5em; font-weight: 400;">ALGORITHMIC RAG ENGINE (FRAMEWORK-FREE)</span></h1>
+
+    <h2>PROJECT FOUNDATION</h2>
+
+    <details>
+    <summary>Q1. What is the project and what problem does it solve?</summary>
+    <div class="answer-content">
+        <h3>Project Summary</h3>
+        <p><span class="tag-verified">✓ VERIFIED</span> A full-stack, framework-free Retrieval-Augmented Generation (RAG) Engine built entirely from scratch. It avoids high-level abstractions like LangChain, LlamaIndex, or commercial vector databases (Pinecone). It uses a pure Python sliding-window chunker, a local CPU embedder (<code>sentence-transformers/all-MiniLM-L6-v2</code>), a pure NumPy Cosine Similarity retriever, a FastAPI backend, a Streamlit UI, and uses the Google GenAI SDK for context-grounded LLM generation.</p>
+
+        <h3>Problem Being Solved</h3>
+        <p><span class="tag-verified">✓ VERIFIED</span> Modern AI development relies heavily on high-level wrappers which obscure underlying computer science mechanics. This project solves the "black box" problem of RAG by building the entire pipeline from first principles, proving deep understanding of vector memory overhead, linear algebra similarity math, retrieval latencies, and system architecture without vendor lock-in.</p>
+    </div>
+    </details>
+
+    <details>
+    <summary>Q2. What are the main features of the system?</summary>
+    <div class="answer-content">
+        <h3>Answer</h3>
+        <p><span class="tag-verified">✓ VERIFIED</span> The system is comprised of 7 core features:</p>
+        <ol>
+            <li>Pure Python Sliding-Window Text Chunker (Word-Boundary Safe).</li>
+            <li>Local CPU Vector Embedder (all-MiniLM-L6-v2, 384 dimensions, zero API cost).</li>
+            <li>Pure NumPy Vector Mathematics Retriever (Batch dot-product matrix operations for exact Cosine Similarity).</li>
+            <li>Context-Grounded LLM Generator (Gemini API with strict anti-hallucination prompting).</li>
+            <li>FastAPI REST API Backend (endpoints for ingest, query, status).</li>
+            <li>Streamlit Glassmorphism UI dashboard (with vector reasoning metrics).</li>
+            <li>Docker Container Deployment setup for Hugging Face Spaces.</li>
+        </ol>
+    </div>
+    </details>
+
+    <details>
+    <summary>Q3. What is the Technology Map and File Structure?</summary>
+    <div class="answer-content">
+        <h3>Technology Map</h3>
+        <p><span class="tag-verified">✓ VERIFIED</span></p>
+        <ul>
+            <li><strong>Language:</strong> Python 3</li>
+            <li><strong>Web Framework:</strong> FastAPI (Backend), Streamlit (Frontend)</li>
+            <li><strong>Vector Math/Data:</strong> NumPy</li>
+            <li><strong>Embeddings:</strong> SentenceTransformers (all-MiniLM-L6-v2)</li>
+            <li><strong>LLM API:</strong> Google GenAI SDK (google-genai)</li>
+            <li><strong>Deployment:</strong> Docker, Uvicorn</li>
+        </ul>
+
+        <h3>Important Files / Modules</h3>
+        <ul>
+            <li><code>engine/chunker.py</code>: Sliding-window text chunker.</li>
+            <li><code>engine/embedder.py</code>: Singleton wrapper for local CPU SentenceTransformer.</li>
+            <li><code>engine/retriever.py</code>: Pure NumPy batch cosine similarity and Top-K ranking.</li>
+            <li><code>engine/generator.py</code>: Gemini prompt construction and API failover logic.</li>
+            <li><code>api/main.py</code>: FastAPI server and in-memory VectorStoreSession.</li>
+            <li><code>ui/app.py</code>: Streamlit frontend dashboard.</li>
+            <li><code>Dockerfile</code> / <code>start.sh</code>: Multi-process container configuration.</li>
+        </ul>
+    </div>
+    </details>
+
+    <details>
+    <summary>Q4. What are the 10 most important things to know about this project?</summary>
+    <div class="answer-content">
+        <h3>Answer</h3>
+        <p>If you memorize nothing else, know these 10 technical facts completely:</p>
+        <ol>
+            <li><strong>The Core Motivation:</strong> You built a framework-free engine (bypassing LangChain) to prove you understand the underlying computer science of RAG.</li>
+            <li><strong>The Embedding Math:</strong> You used pure NumPy to calculate batch Cosine Similarity using dot products and L2 norms.</li>
+            <li><strong>The Pre-warming Optimization:</strong> You achieved &lt; 500ms cold starts by loading the 90MB SentenceTransformer model into CPU RAM during FastAPI's <code>@app.on_event("startup")</code>.</li>
+            <li><strong>The Algorithmic Chunker:</strong> Your custom chunker is O(N) linear time and splits strictly on whitespace to prevent shearing words in half.</li>
+            <li><strong>The Memory Profile:</strong> The system runs in ~120MB because you avoided Java-based databases and heavy orchestrators; vectors are tiny (1.5KB per float32 chunk).</li>
+            <li><strong>The State Architecture:</strong> The vectors live in volatile RAM inside a singleton <code>VectorStoreSession</code> in the FastAPI backend, resulting in zero network latency but total data loss on restart.</li>
+            <li><strong>The Scalability Bottleneck:</strong> The O(M) exact NumPy search is mathematically perfect but cannot scale to millions of vectors; you would need HNSW or Faiss for massive datasets.</li>
+            <li><strong>The Fallback Logic:</strong> The Gemini Generator uses a try/except chain to gracefully degrade to fallback models if it hits a 429 Rate Limit or 404 Deprecated error.</li>
+            <li><strong>The Architecture Split:</strong> The frontend is purely presentation (Streamlit) communicating via HTTP REST (<code>requests.post</code>) to the FastAPI computational backend.</li>
+            <li><strong>The Security Footprint:</strong> Embeddings are generated 100% locally on the CPU; only mathematically retrieved chunks are sent to the external Google Gemini API.</li>
+        </ol>
+    </div>
+    </details>
+
+
+    <h2>LEVEL 1 — BASIC</h2>
+
+    <details>
+    <summary>Q5. On your resume, you mention building a "framework-free" RAG pipeline. Tell me about this project. What problem were you trying to solve?</summary>
+    <div class="answer-content">
+        <h3>Answer</h3>
+        <p>Modern AI development relies heavily on orchestrators like LangChain or LlamaIndex. While they are great for prototyping, they act as black boxes that obscure the underlying computer science—like vector math and memory management. I wanted to prove I deeply understood how Retrieval-Augmented Generation actually works under the hood. So, I built a complete RAG microservice from scratch using only raw Python, NumPy, and basic APIs, completely bypassing those high-level frameworks.</p>
+
+        <h3>Why this answer is correct</h3>
+        <p>It shows initiative, curiosity, and a desire to understand first principles rather than just chasing hype. You are establishing your engineering maturity. Junior developers glue frameworks together; senior developers understand what the glue actually does.</p>
+
+        <details>
+        <summary>Follow-up Q5.1 — What exactly did you build to replace the framework?</summary>
+        <div class="answer-content">
+            <h3>Follow-up Answer</h3>
+            <p>I built the four core pillars manually: a custom sliding-window text chunker, a local CPU embedder, a linear algebra retriever, and a prompt-grounding LLM generator.</p>
+
+            <h3>Trade-off</h3>
+            <p>Development speed. Using LangChain takes 10 lines of code; building it from scratch takes hundreds.</p>
+
+            <h3>Production Improvement</h3>
+            <p>In production, I might actually use a framework like LangChain for rapid iteration, but because of this project, I would know exactly how to debug its internals when it breaks or bottlenecks.</p>
+        </div>
+        </details>
+    </div>
+    </details>
+
+
+    <h2>LEVEL 2 — IMPLEMENTATION & ARCHITECTURE</h2>
+
+    <details>
+    <summary>Q6. Explain the Complete Architecture and Data Flow.</summary>
+    <div class="answer-content">
+        <h3>High-Level Architecture</h3>
+        <p><span class="tag-verified">✓ VERIFIED</span> The system is a two-tier microservice architecture.</p>
+        <ul>
+            <li><strong>Tier 1 (Frontend):</strong> A Streamlit Python application that provides a Glassmorphism UI dashboard. It acts purely as a presentation and interaction layer.</li>
+            <li><strong>Tier 2 (Backend):</strong> A FastAPI REST API service that handles all heavy computational lifting, state management, vector math, and external LLM communication.</li>
+        </ul>
+
+        <h3>Frontend → Backend Communication</h3>
+        <p>The Streamlit frontend communicates with the FastAPI backend over standard HTTP REST calls (via the Python <code>requests</code> library). It sends JSON payloads to the <code>/ingest</code> and <code>/query</code> endpoints and receives JSON responses containing execution metadata, latency metrics, and the final LLM text.</p>
+
+        <h3>Backend Architecture & Storage</h3>
+        <p>The backend is built on FastAPI running on the Uvicorn ASGI server. It uses a singleton pattern for the ML model (<code>LocalEmbedder</code>) to pre-load weights into CPU RAM upon startup. It also maintains a central, stateful <code>VectorStoreSession</code> class within the application memory space to track the current active document chunks and vector matrices. There is <strong>no persistent database</strong> in this architecture.</p>
+
+        <h3>AI / RAG Flow</h3>
+        <p><span class="tag-verified">✓ VERIFIED</span> This is a local-hybrid RAG pipeline:</p>
+        <ol>
+            <li><strong>Chunking:</strong> Splits text strictly on whitespace word boundaries. O(N) time complexity.</li>
+            <li><strong>Embedding (Local):</strong> Runs 100% locally on CPU using <code>all-MiniLM-L6-v2</code> to generate 384-dimensional dense vectors (~90MB RAM footprint).</li>
+            <li><strong>Retrieval:</strong> Uses purely mathematical Cosine Similarity: <code>(D · q^T) / (||D||_2 * ||q||_2 + eps)</code>. Top-K elements selected via <code>np.argsort()</code>.</li>
+            <li><strong>Generation (Cloud):</strong> Strict system prompt enforcing responses ONLY from retrieved context. Sent to Google Gemini API via <code>google-genai</code> SDK. Fallback chain (gemini-2.0-flash -&gt; 2.0-flash-lite -&gt; 2.5-flash).</li>
+        </ol>
+
+        <h3>Security Flow</h3>
+        <p><span class="tag-verified">✓ VERIFIED</span></p>
+        <ul>
+            <li><strong>Privacy:</strong> Embedding runs 100% locally on CPU, ensuring sensitive documents are not sent to third-party APIs during the embedding phase.</li>
+            <li><strong>API Keys:</strong> Managed via <code>.env</code> file or injected at runtime through the UI.</li>
+            <li><strong>CORS:</strong> Configured in FastAPI to strictly control UI interaction origins.</li>
+        </ul>
+
+        <h3>Error Handling</h3>
+        <ul>
+            <li><strong>Backend Routing:</strong> FastAPI raises structured <code>HTTPException</code> codes (e.g., 400 for empty text, missing documents).</li>
+            <li><strong>LLM Failover:</strong> The <code>GeminiGenerator</code> implements a robust <code>try/except</code> fallback chain. If a model fails due to deprecation (404) or rate limiting (429 Quota Exceeded), it intentionally catches the error, sleeps for 2 seconds, and degrades gracefully to fallback models.</li>
+        </ul>
+    </div>
+    </details>
+
+    <details>
+    <summary>Q7. Walk me through the exact lifecycle of a request when a user asks a question in your UI.</summary>
+    <div class="answer-content">
+        <h3>Answer</h3>
+        <ol>
+            <li><strong>USER ACTION:</strong> The user types a query into the Streamlit chat box and hits enter.</li>
+            <li><strong>FRONTEND:</strong> Streamlit packages the query into a JSON object and fires a POST request using <code>requests.post("http://localhost:8000/query", json={"query": text, "top_k": 3})</code> to decouple the UI thread from the heavy backend computation.</li>
+            <li><strong>API ROUTING:</strong> FastAPI receives the request at <code>/query</code> and validates the schema via Pydantic models to ensure the payload is structurally sound before executing expensive math.</li>
+            <li><strong>PROCESSING (EMBEDDING):</strong> The <code>LocalEmbedder</code> encodes the query string into a 384-dimensional 1D NumPy array using the pre-warmed CPU model.</li>
+            <li><strong>DATABASE / AI (RETRIEVAL MATH):</strong> The <code>retriever.py</code> executes a pure NumPy matrix dot product between the (M, 384) document matrix and the (384,) query vector, normalizes by L2 Euclidean norms to get exact Cosine Similarity, and uses <code>np.argsort</code> to extract the top 3 chunks from the <code>VectorStoreSession</code> in RAM.</li>
+            <li><strong>EXTERNAL SERVICE (GENERATION):</strong> The <code>generator.py</code> connects to the Google Gemini API. It injects the top 3 text chunks into a strict system prompt ("Answer using ONLY the factual information provided..."), handles potential 429 rate limit fallbacks, and awaits the API text response.</li>
+            <li><strong>RESPONSE:</strong> FastAPI packages the LLM answer, the retrieved chunks, and the millisecond execution latencies into a JSON response via the Pydantic <code>QueryResponseSchema</code>.</li>
+            <li><strong>FRONTEND:</strong> Streamlit receives the JSON and renders the answer and expandable vector retrieval metrics to the user visually.</li>
+        </ol>
+    </div>
+    </details>
+
+    <details>
+    <summary>Q8. How did you orchestrate the data flow if you didn't use a framework? What technologies are wiring this together?</summary>
+    <div class="answer-content">
+        <h3>Answer</h3>
+        <p>The orchestration happens within a FastAPI backend. When a user sends a query from the Streamlit frontend, FastAPI routes it to my custom modules. It passes the string to my <code>embedder.py</code> which uses the <code>sentence-transformers</code> library on the CPU to get a 384-dimensional vector. That vector is passed to my <code>retriever.py</code> which searches an in-memory NumPy matrix using batch Cosine Similarity. Finally, the top results are injected into a strict system prompt in <code>generator.py</code> and sent to the Google Gemini API.</p>
+
+        <h3>Why this answer is correct</h3>
+        <p>It clearly delineates the specific technologies (FastAPI, SentenceTransformers, NumPy, Gemini) mapped sequentially to the data flow.</p>
+
+        <details>
+        <summary>Follow-up Q8.1 — Where does the FastAPI state live between requests?</summary>
+        <div class="answer-content">
+            <h3>Follow-up Answer</h3>
+            <p>I created a singleton <code>VectorStoreSession</code> class in memory that holds the text chunks and the NumPy matrix. It persists for the lifecycle of the FastAPI server process.</p>
+            
+            <h3>Trade-off</h3>
+            <p>Maintaining state in FastAPI memory means the application is stateful, making horizontal scaling (adding more server instances) difficult.</p>
+
+            <h3>Production Improvement</h3>
+            <p>Move the state out of the application memory into a distributed cache (like Redis) or a dedicated database.</p>
+        </div>
+        </details>
+    </div>
+    </details>
+
+    <details>
+    <summary>Q9. Architecture I Should Be Able to Draw on a Whiteboard</summary>
+    <div class="answer-content">
+        <pre><code>
+[CLIENT UI]
+   |
+   | (HTTP POST /query JSON)
+   v
+[FASTAPI REST SERVER] (Tier 2)
+   |
+   |-- 1. Validate Schema (Pydantic)
+   |
+   |-- 2. Embed Query (LocalEmbedder / SentenceTransformers via CPU)
+   |      -&gt; outputs 1D NumPy Vector (384,)
+   |
+   |-- 3. Retrieve Context (VectorStoreSession in RAM)
+   |      -&gt; np.dot(Document Matrix (M, 384), Query Vector)
+   |      -&gt; Returns Top-K String Chunks
+   |
+   |-- 4. Generate Answer (GeminiGenerator)
+          |
+          |-- (Network Request) --&gt; [GOOGLE GEMINI API]
+          &lt;-- (Text Response) -----
+   |
+   v
+(HTTP 200 OK JSON: Answer + Latency Metrics)
+   |
+[CLIENT UI] -&gt; Renders Answer &amp; Reasoning Metrics
+        </code></pre>
+    </div>
+    </details>
+
+
+    <h2>LEVEL 3 — DEEP TECHNICAL</h2>
+
+    <details>
+    <summary>Q10. Why did you choose to write your own vector similarity search using pure NumPy instead of using an off-the-shelf vector database like Chroma or Pinecone?</summary>
+    <div class="answer-content">
+        <h3>Answer</h3>
+        <p>For the scale of a single-document RAG engine, a commercial Vector DB is massive overkill. It introduces network latency, serialization overhead, and heavy dependency bloat. By keeping the vectors in a volatile 2D NumPy array and executing batch matrix multiplications, I achieved near-zero read latency. It also allowed me to implement and prove I understand the exact Cosine Similarity mathematics.</p>
+
+        <h3>Why this answer is correct</h3>
+        <p>You are justifying a technical decision based on scale and system constraints. You didn't just "not use Pinecone," you actively chose NumPy for latency and educational reasons.</p>
+
+        <details>
+        <summary>Follow-up Q10.1 — Why Cosine Similarity instead of Euclidean Distance (L2)?</summary>
+        <div class="answer-content">
+            <h3>Follow-up Answer</h3>
+            <p>Cosine similarity measures the angle between two vectors, effectively normalizing their magnitude. In NLP, a long paragraph and a short sentence might have different magnitudes, but if they point in the same semantic direction, Cosine Similarity correctly identifies them as related.</p>
+            
+            <h3>Trade-off</h3>
+            <p>NumPy matrix multiplication scales linearly O(N). A true Vector DB scales logarithmically using trees/graphs.</p>
+
+            <h3>Production Improvement</h3>
+            <p>If the corpus grew to millions of documents, I would migrate from exact NumPy search to an Approximate Nearest Neighbor (ANN) index like Faiss or HNSWlib.</p>
+        </div>
+        </details>
+    </div>
+    </details>
+
+    <details>
+    <summary>Q11. Walk me through the exact NumPy math you used to compute the Cosine Similarity. What happens during retrieval?</summary>
+    <div class="answer-content">
+        <h3>Answer</h3>
+        <p>I store all the document chunks as a 2D float32 matrix of shape M × 384. When the 1D query vector arrives, I use <code>np.dot()</code> to calculate the matrix-vector dot product across all chunks simultaneously—this is the numerator. For the denominator, I calculate the L2 norms of the matrix across axis 1 and multiply it by the norm of the query. I divide the dot product by these norms, add a tiny epsilon to prevent division by zero, and use <code>np.argsort()</code> to rank the scores.</p>
+
+        <h3>Why this answer is correct</h3>
+        <p>It is mathematically exact. You are describing hardware-accelerated C-level array broadcasting.</p>
+
+        <details>
+        <summary>Follow-up Q11.1 — What happens if the denominator evaluates to zero?</summary>
+        <div class="answer-content">
+            <h3>Follow-up Answer</h3>
+            <p>That's why I added the epsilon guard (<code>1e-9</code>). If an empty vector somehow enters the system, the epsilon ensures the division doesn't throw a numerical NaN or Inf error, keeping the system stable.</p>
+            
+            <h3>Trade-off</h3>
+            <p>Exact search guarantees perfect accuracy but sacrifices speed at massive scales compared to approximate search.</p>
+
+            <h3>Production Improvement</h3>
+            <p>Batch process multiple user queries simultaneously into a 2D query matrix, turning the math into a highly efficient Matrix-Matrix multiplication.</p>
+        </div>
+        </details>
+    </div>
+    </details>
+
+    <details>
+    <summary>Q12. Your resume mentions implementing "sliding-window chunking." How did you ensure you don't cut words in half, and what is the time complexity?</summary>
+    <div class="answer-content">
+        <h3>Answer</h3>
+        <p>Most basic splitters cut strings by arbitrary character counts, which can shear words in half and destroy their semantic embedding. I solved this by first splitting the raw text by whitespace into an array of words. My chunker iterates over this array using a window size of W words, and steps forward by W minus the overlap. Because I'm just indexing slices of a pre-split array, the time complexity is strictly O(N) linear time relative to the word count.</p>
+
+        <h3>Why this answer is correct</h3>
+        <p>It correctly identifies the time complexity and explicitly defines the mathematical step size.</p>
+
+        <details>
+        <summary>Follow-up Q12.1 — What happens if the text document is completely empty or just filled with whitespace?</summary>
+        <div class="answer-content">
+            <h3>Follow-up Answer</h3>
+            <p>The algorithm first calls <code>.strip()</code>. If the result is empty, it immediately returns an empty list, and the FastAPI endpoint catches this, returning an HTTP 400 error rather than passing empty data to the embedding model.</p>
+            
+            <h3>Trade-off</h3>
+            <p>By splitting strictly on whitespace, you lose the ability to enforce strict token-count limits (since some words are longer than others), which could theoretically exceed an LLM's context window if a "word" was somehow 10,000 characters long.</p>
+
+            <h3>Production Improvement</h3>
+            <p>Implement a recursive fallback: chunk by paragraphs first, then by sentences, then by words, and finally by tokens using the exact tokenizer of the embedding model (like tiktoken).</p>
+        </div>
+        </details>
+    </div>
+    </details>
+
+
+    <h2>LEVEL 4 — TRADE-OFFS, FAILURE, & SCALING</h2>
+
+    <details>
+    <summary>Q13. You claim a memory footprint of ~120MB and cold starts under 500ms. How did you achieve and measure this?</summary>
+    <div class="answer-content">
+        <h3>Answer</h3>
+        <p>I achieved this by ruthless dependency management. Frameworks like LangChain can take several seconds just to import. My only heavy dependency is the <code>all-MiniLM-L6-v2</code> embedding model, which is roughly 90MB in 32-bit float precision. To ensure fast API response times on the very first query, I load this model as a Singleton into CPU RAM during FastAPI's <code>@app.on_event("startup")</code> lifecycle hook. The actual document vectors only consume about 1.5 kilobytes per chunk, so the overhead is incredibly small.</p>
+
+        <h3>Why this answer is correct</h3>
+        <p>It explains <em>how</em> the startup hook prevents first-request latency, and <em>why</em> the memory sits at 120MB (90MB model + FastAPI overhead).</p>
+
+        <details>
+        <summary>Follow-up Q13.1 — What happens if the Google Gemini API fails or rate-limits you during the generation phase?</summary>
+        <div class="answer-content">
+            <h3>Follow-up Answer</h3>
+            <p>I built a robust failover chain in <code>generator.py</code>. If the primary model fails with a 429 Quota or 404 Deprecated error, the try/except block catches it, sleeps for 2 seconds to respect rate limits, and automatically degrades to a fallback model like flash-lite to ensure the user still gets an answer.</p>
+            
+            <h3>Trade-off</h3>
+            <p>Running embeddings on the CPU is slower than a GPU, but it saves immense cloud costs and keeps the memory footprint low.</p>
+
+            <h3>Production Improvement</h3>
+            <p>Implement true asynchronous background tasks for ingestion so the user doesn't wait for the HTTP response while a massive document is being embedded. Add structured logging instead of print statements.</p>
+        </div>
+        </details>
+    </div>
+    </details>
+
+    <details>
+    <summary>Q14. Engineering Trade-off: Volatile In-Memory Vector Store</summary>
+    <div class="answer-content">
+        <h3>Current Implementation</h3>
+        <p>The text chunks and float32 NumPy matrix are stored in the active RAM of the FastAPI application via the <code>VectorStoreSession</code> class.</p>
+        
+        <h3>Why it was reasonable</h3>
+        <p>It eliminates the need for an external database container, keeping the deployment architecture simple, dependency-free, and incredibly fast for local MVP execution.</p>
+        
+        <h3>Trade-off</h3>
+        <p>Speed and simplicity at the cost of persistence. If the FastAPI container restarts or crashes, all ingested documents are permanently lost.</p>
+        
+        <details>
+        <summary>Follow-up Q14.1 — What happens to the vectors if the server restarts? How would you make this persistent?</summary>
+        <div class="answer-content">
+            <h3>Follow-up Answer</h3>
+            <p>"Currently, it is volatile by design to maximize local speed and eliminate database setup overhead. If the server restarts, data is lost. To make it persistent for production, I would serialize the NumPy array to disk using <code>.npy</code> or HDF5, or ideally, replace the in-memory session with a lightweight persistent vector database like pgvector or Chroma."</p>
+            
+            <h3>Production-Grade Improvement</h3>
+            <p>Mount a persistent Docker volume and serialize the state to disk, or migrate to PostgreSQL with the pgvector extension.</p>
+        </div>
+        </details>
+    </div>
+    </details>
+
+    <details>
+    <summary>Q15. Engineering Trade-off: Exact NumPy Search vs Approximate Nearest Neighbors (ANN)</summary>
+    <div class="answer-content">
+        <h3>Current Implementation</h3>
+        <p>The retriever uses pure NumPy matrix multiplication to compute the exact Cosine Similarity against every single chunk in the dataset, and uses <code>np.argsort</code> to rank them.</p>
+        
+        <h3>Why it was reasonable</h3>
+        <p>For a few thousand chunks, exact matrix math on modern CPUs takes less than a few milliseconds. It is 100% accurate and mathematically transparent.</p>
+        
+        <h3>Trade-off</h3>
+        <p>Perfect accuracy at the cost of scalability. The time complexity is O(M) (where M is the number of chunks). As the dataset grows, the search time degrades linearly.</p>
+        
+        <details>
+        <summary>Follow-up Q15.1 — Your exact search is fine for one document, but what happens when you ingest 10 million documents? How do you scale the retrieval?</summary>
+        <div class="answer-content">
+            <h3>Follow-up Answer</h3>
+            <p>"Because my NumPy math scales linearly, searching 10 million documents sequentially on a CPU would cause unacceptable latency. At that scale, I would abandon exact search and implement an Approximate Nearest Neighbor (ANN) index—such as HNSW (Hierarchical Navigable Small World) or Faiss—which scales logarithmically and trades a tiny bit of accuracy for massive speed gains."</p>
+            
+            <h3>Production-Grade Improvement</h3>
+            <p>Replace the <code>engine/retriever.py</code> exact match with the <code>faiss-cpu</code> library or an HNSW index to achieve sub-millisecond search over millions of vectors.</p>
+        </div>
+        </details>
+    </div>
+    </details>
+
+    <details>
+    <summary>Q16. Engineering Trade-off: Synchronous Ingestion API</summary>
+    <div class="answer-content">
+        <h3>Current Implementation</h3>
+        <p>The <code>/ingest</code> endpoint blocks the HTTP response while it chunks the text and runs the SentenceTransformer embedding model.</p>
+        
+        <h3>Why it was reasonable</h3>
+        <p>For small to medium .txt files, embedding takes less than a few seconds, which is acceptable for a synchronous HTTP request in a dashboard.</p>
+        
+        <h3>Trade-off</h3>
+        <p>Simplicity at the cost of UX reliability. If a user uploads a massive 500-page PDF, the HTTP request might time out before the CPU finishes embedding it.</p>
+        
+        <details>
+        <summary>Follow-up Q16.1 — If I upload a massive 50-megabyte text file, what happens to your FastAPI backend?</summary>
+        <div class="answer-content">
+            <h3>Follow-up Answer</h3>
+            <p>"Currently, the ingestion is synchronous, meaning the API will block and potentially time out on a massive file. I accepted this trade-off because I was optimizing for rapid local testing with small documents. For a production system handling massive files, I would decouple this."</p>
+            
+            <h3>Production-Grade Improvement</h3>
+            <p>Offload ingestion to a background task queue (like Celery or FastAPI BackgroundTasks). The API would immediately return an HTTP 202 (Accepted) with a job_id, and the UI would poll for completion.</p>
+        </div>
+        </details>
+    </div>
+    </details>
+
+
+    <h2>LEVEL 5 — RESUME & PERSONAL OWNERSHIP DEFENSE</h2>
+
+    <details>
+    <summary>Q17. What parts of this project did you personally build, and what did you rely on third parties for?</summary>
+    <div class="answer-content">
+        <h3>Core Functionality I Confidently Claim</h3>
+        <ul>
+            <li><strong>The Sliding-Window Text Chunker:</strong> I wrote the specific O(N) word-boundary preserving algorithm (<code>engine/chunker.py</code>) rather than calling an existing library.</li>
+            <li><strong>The Vector Mathematics Retriever:</strong> I wrote the vectorized NumPy matrix multiplication logic for batch Cosine Similarity (<code>engine/retriever.py</code>).</li>
+            <li><strong>The In-Memory Vector Store Session:</strong> I architected the FastAPI backend state (<code>VectorStoreSession</code>) that maintains the text chunks and the NumPy matrix in volatile RAM.</li>
+            <li><strong>The Framework-Free Orchestration:</strong> I engineered the connective tissue that takes an API request, embeds it, runs the NumPy search, injects the prompt, and queries the LLM—completely bypassing tools like LangChain.</li>
+        </ul>
+        
+        <h3>Supporting Functionality (Integration)</h3>
+        <ul>
+            <li><strong>LLM Fallback & Generation Logic:</strong> I wrote the <code>GeminiGenerator</code> wrapper and the system prompt, including the exponential retry and model-failover mechanics.</li>
+            <li><strong>FastAPI REST Microservice:</strong> I built the API routing, CORS middleware, and request/response Pydantic schemas.</li>
+        </ul>
+
+        <h3>Third-Party / Library Functionality (Explicitly Attributed)</h3>
+        <ul>
+            <li><strong>The Embedding Model:</strong> <code>sentence-transformers/all-MiniLM-L6-v2</code>. I did not train this transformer; I merely load it into memory and execute it on the CPU.</li>
+            <li><strong>The Generative LLM:</strong> Google's Gemini models. I am making API calls to Google's infrastructure.</li>
+            <li><strong>The Underlying Math Primitives:</strong> NumPy (<code>np.dot</code>, <code>np.linalg.norm</code>, <code>np.argsort</code>). I wrote the application logic, but NumPy handles the C-level hardware acceleration.</li>
+        </ul>
+
+        <h3>Uncertain Ownership / Verify</h3>
+        <ul>
+            <li><span class="tag-verify">⚠️ VERIFY</span> Streamlit UI and Docker Configuration (Be prepared to state clearly if the UI or Docker scripts were heavily templated so you don't get caught on CSS questions).</li>
+        </ul>
+    </div>
+    </details>
+
+    <details>
+    <summary>Q18. Resume Claim Audit & Aggressive Cross-Examination</summary>
+    <div class="answer-content">
+        
+        <div class="alert">
+            <strong>Cross-Examination: "Your resume says 'zero-dependency', but I assume you didn't write your own transformer models or HTTP servers from scratch. What dependencies did you actually avoid?"</strong><br><br>
+            "By 'zero-dependency', I specifically meant 'zero high-level framework dependency'. I avoided LangChain, LlamaIndex, and commercial Vector DB drivers to build the core architecture from scratch. I did, however, use standard foundational libraries like NumPy for the math, FastAPI for the routing, and SentenceTransformers for the local embeddings."
+        </div>
+
+        <div class="alert">
+            <strong>Cross-Examination: "I see you claimed a memory footprint of ~120MB for a complete RAG engine without a commercial database. Can you break down exactly how you calculated that?"</strong><br><br>
+            "Absolutely. The 120MB footprint is primarily determined by the physical physics of the machine learning model.<br><br>
+            1. <strong>The Model:</strong> I chose <code>all-MiniLM-L6-v2</code>, which is a 22.7 million parameter model. Because it loads in 32-bit floating point precision, you multiply 22.7 million by 4 bytes, which equals exactly 90.8 Megabytes of RAM.<br>
+            2. <strong>The Server:</strong> The Python runtime and the barebones FastAPI server consume roughly 25 to 30 Megabytes to idle.<br>
+            3. <strong>The Data:</strong> Because my vectors are 384 dimensions, each text chunk takes exactly 1.5 Kilobytes. Even if I load 1,000 document chunks, the data only consumes 1.5 Megabytes.<br><br>
+            So, 90MB for the model, plus 30MB for the server, plus ~1.5MB for the data brings the total application state to roughly 120MB."
+        </div>
+
+        <div class="alert">
+            <strong>Cross-Examination: "That makes sense for small datasets. But what if a user uploads a massive document with 10,000 chunks? Won't your ~120MB footprint explode?"</strong><br><br>
+            "Actually, no—and that's the beauty of raw NumPy.<br>
+            Each chunk generates a 384-dimensional vector in float32. That's <code>384 * 4 bytes = 1,536 bytes</code> per chunk. If a user uploads 10,000 chunks, the NumPy matrix only grows by 10,000 * 1.5 KB, which is exactly 15 Megabytes.<br>
+            So even with a massive document ingested, the system memory would only rise from 120MB to 135MB. The true bottleneck of this architecture at scale isn't the RAM footprint—it's the time complexity of the O(M) search."
+        </div>
+
+        <div class="red-flag">
+            <strong>🔴 RED FLAG TO AVOID: "I built a Vector Database."</strong><br>
+            Never claim you built a database. You built a volatile in-memory matrix. If the server restarts, data is lost. Call it an "In-Memory Algorithmic Vector Store."
+        </div>
+        
+        <div class="red-flag">
+            <strong>🔴 RED FLAG TO AVOID: "Highly Scalable Retrieval Engine"</strong><br>
+            Exact NumPy math (O(M)) explicitly does not scale to millions of vectors. Embrace the constraint: it is optimized for latency and simplicity at small scales, not massive horizontal scalability.
+        </div>
+    </div>
+    </details>
+
+    <details>
+    <summary>Q19. LinkedIn Project Presentation & Improved Future Resume</summary>
+    <div class="answer-content">
+        <h3>Improved Future Resume Bullets</h3>
+        <p><strong>Algorithmic RAG Engine (Framework-Free) | Python, NumPy, FastAPI, Docker, Google GenAI SDK</strong></p>
+        <ul>
+            <li>Architected a framework-free RAG microservice, actively bypassing orchestrators like LangChain to reduce total system memory footprint to ~120MB and achieve &lt; 500ms API cold starts.</li>
+            <li>Engineered an O(N) sliding-window text chunker and pure NumPy Cosine Similarity retriever, performing exact-match vector dot-products entirely in RAM without commercial database drivers.</li>
+            <li>Orchestrated a local-hybrid AI pipeline, computing all-MiniLM embeddings locally on CPU for data privacy while delegating generation to Google Gemini with strict anti-hallucination prompting.</li>
+        </ul>
+
+        <h3>LinkedIn Presentation</h3>
+        <p><strong>Project Title:</strong> Algorithmic RAG Engine (Framework-Free)</p>
+        <p><strong>One-Line Description:</strong> A framework-free Retrieval-Augmented Generation microservice built from scratch using raw Python, NumPy, and local ML models to achieve sub-500ms cold starts and a ~120MB memory footprint.</p>
+        <p><strong>Description:</strong> Modern AI applications often rely heavily on high-level wrappers like LangChain, which can obscure underlying computer science mechanics and introduce significant dependency bloat. I built this RAG (Retrieval-Augmented Generation) engine completely from scratch to prove I understand how vector memory overhead, linear algebra similarity math, and retrieval latencies actually work under the hood. By actively bypassing orchestration frameworks and commercial vector databases, I engineered an architecture that keeps the entire application state—including a local embedding model, a REST API, and an in-memory vector matrix—under a ~120MB memory footprint.</p>
+        <p><strong>Skills to tag:</strong> Python, NumPy, FastAPI, Machine Learning, Linear Algebra, Docker, REST APIs, Generative AI.</p>
+    </div>
+    </details>
+
+</body>
+</html>
